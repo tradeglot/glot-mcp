@@ -1,0 +1,104 @@
+{
+  "$comment": "Tools served by the local Glot MCP server (`glot mcp`), MCP revision 2026-07-28 (stateless). Generated from the server's tools/list; check with packages/launcher tests.",
+  "protocolVersion": "2026-07-28",
+  "tools": [
+    {
+      "name": "compile_check",
+      "description": "Check Glot source; returns its src: handle and diagnostics with GLT- codes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Glot source text"
+          }
+        },
+        "required": ["source"]
+      }
+    },
+    {
+      "name": "apply_edit",
+      "description": "Apply exact-text edits to Glot source and check the result. Returns the new source for the user to review; nothing is saved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Glot source text"
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "old": {
+                  "type": "string",
+                  "description": "text that occurs exactly once"
+                },
+                "new": {
+                  "type": "string"
+                }
+              },
+              "required": ["old", "new"]
+            }
+          }
+        },
+        "required": ["source", "edits"]
+      }
+    },
+    {
+      "name": "convert_code",
+      "description": "Convert Pine v5/v6 to Glot; returns the Glot source and the conversion report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string",
+            "enum": ["pine"]
+          }
+        },
+        "required": ["source", "from"]
+      }
+    },
+    {
+      "name": "start_backtest",
+      "description": "Backtest a Glot strategy on CSV bars (time in Unix ms). Costs are required: give spread/slippage/commissionPct or costs = \"none\". Returns a bt_ handle and the glot-report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Glot source text"
+          },
+          "bars_csv": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "object",
+            "description": "capital, point, qtyStep, minQty, spread, slippage, commissionPct, costs"
+          },
+          "inputs": {
+            "type": "object"
+          }
+        },
+        "required": ["source", "bars_csv", "profile"]
+      }
+    },
+    {
+      "name": "get_backtest",
+      "description": "Fetch a backtest report by bt_ handle. A miss means this instance has not run it: call start_backtest again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string"
+          }
+        },
+        "required": ["handle"]
+      }
+    }
+  ]
+}

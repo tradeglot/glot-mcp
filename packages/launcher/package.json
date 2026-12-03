@@ -1,0 +1,21 @@
+{
+  "name": "@tradeglot/glot-mcp",
+  "version": "0.1.0",
+  "description": "Starts the local Glot MCP server (glot mcp) for AI clients, and checks the setup",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "glot-mcp": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run --reporter=dot"
+  }
+}

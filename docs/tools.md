@@ -1,0 +1,45 @@
+# Tools
+
+The Glot MCP server follows the stateless MCP revision 2026-07-28: no handshake is required and no session is kept. Context travels as explicit handles in tool arguments, so the same request gives the same answer from any server instance. The machine-readable list is [`schema/tools.json`](../schema/tools.json).
+
+> **Draft.** Tool names and arguments may change before the first release.
+
+## Served now (local server)
+
+| Tool             | Input                                                                                                                                       | Output                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `compile_check`  | Glot source                                                                                                                                 | A `src:sha256:...` handle and diagnostics with `GLT-` codes                                     |
+| `apply_edit`     | Glot source and exact-text edits (`old` occurs once, `new` replaces it)                                                                     | The new source, checked, for the user to review. Nothing is saved                               |
+| `convert_code`   | Pine Script v5/v6 source, `from = "pine"`                                                                                                   | Glot source and the conversion report (what converted exactly, approximately or not at all)     |
+| `start_backtest` | Glot strategy source, bars as CSV, a profile (capital, costs: `spread`, `slippage`, `commissionPct`, or `costs = "none"` stated explicitly) | A `bt_...` handle and a glot-report 1.0 document (in-sample and out-of-sample results together) |
+| `get_backtest`   | A `bt_...` handle                                                                                                                           | The report again; a miss means this instance has not run it, so call `start_backtest` again     |
+
+Errors come back as tool results with `isError: true`, so the model can read and fix them.
+
+## Planned
+
+| Tool                | Purpose                                                                     |
+| ------------------- | --------------------------------------------------------------------------- |
+| `explain_error`     | Explanation and a suggested fix for a `GLT-` code at a location             |
+| `run_tests`         | Run the `test` blocks of a source or package                                |
+| `search_docs`       | Passages from the language spec and standard library                        |
+| `explain_trade`     | Why a strategy entered or left a trade, from a recorded run the user shared |
+| `portability_score` | The portability score of a package and the items to fix                     |
+
+Long backtests and parameter searches will use the MCP Tasks extension (start, poll, fetch). Clients from earlier MCP revisions that send `initialize` are accepted; the server ignores session state.
+
+## Handles
+
+| Handle                              | Meaning                                                    |
+| ----------------------------------- | ---------------------------------------------------------- |
+| `src:sha256:...`                    | Exact source text                                          |
+| `pkg:sha256:...@compiler-<version>` | A compiled package with the compiler version that built it |
+| `bt_...`                            | A backtest run                                             |
+| `ws_...`                            | A cloud workspace (hosted server, planned)                 |
+
+## The boundary
+
+- **No tool can place, change, confirm or cancel an order, deploy a strategy, or touch a broker account.** AI never places a real-money order, and a language model is never in the real-time decision loop.
+- Edits are proposals: `apply_edit` returns text; the person decides whether to save it.
+- The server never asks the client's model to generate content (no Sampling), and uses no Roots or Logging.
+- The hosted server (planned) will check a short-lived token with scopes `code.read`, `code.write`, `backtest.run`, `docs.read` on every request; no scope can trade.
