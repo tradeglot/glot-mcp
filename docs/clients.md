@@ -10,6 +10,24 @@ The local server is the `glot` command line tool: `glot mcp` speaks MCP over std
 claude mcp add glot-mcp -- glot mcp
 ```
 
+## VS Code
+
+In your workspace, open `.vscode/mcp.json` and add `glot-mcp` to the top-level `servers` object. If this is your first server, use the complete example below:
+
+```json
+{
+  "servers": {
+    "glot-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@tradeglot/glot-mcp"]
+    }
+  }
+}
+```
+
+VS Code runs the launcher through `npx`, so Node.js and the Glot binary must be available in the environment where the server runs. See the [VS Code MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) for workspace configuration options.
+
 ## Clients with a JSON config (Cursor, Claude Desktop, others)
 
 ```json
