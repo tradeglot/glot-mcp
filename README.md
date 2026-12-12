@@ -18,7 +18,7 @@ Lets AI assistants (Claude, Cursor, Copilot and other MCP clients) use the real 
 
 <a id="status"></a>
 
-> **Status: in development.** Glot is not released yet. The local server ships inside the `glot` command line tool (`glot mcp`), which is not publicly available yet; a hosted server is planned.
+> **Status: in development.** Glot is not released yet. A public hosted server (beta) is live at `https://studio-preview.tradeglot.com/api/mcp` with the code tools `compile_check`, `convert_code` and `run_tests`. The full local server ships inside the `glot` command line tool (`glot mcp`), which is not publicly available yet.
 
 ## What the AI can do
 
@@ -34,6 +34,14 @@ Details, planned tools and handles: [docs/tools.md](docs/tools.md). Machine-read
 **The boundary:** no tool can place, change, confirm or cancel an order, deploy a strategy or touch a broker account. AI never places a real-money order, and a language model is never in the real-time decision loop.
 
 ## Connect a client
+
+Hosted server (beta, no install, code tools only):
+
+```bash
+claude mcp add --transport http glot-mcp https://studio-preview.tradeglot.com/api/mcp
+```
+
+Local server, once the `glot` tool is installed:
 
 ```bash
 claude mcp add glot-mcp -- glot mcp
