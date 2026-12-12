@@ -8,6 +8,7 @@
 [![Status](https://img.shields.io/badge/status-in%20development-lightgrey)](#status)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Part of TradeGlot](https://img.shields.io/badge/part%20of-TradeGlot-0b1f3a)](https://github.com/tradeglot)
+[![M8ven Score](https://m8ven.ai/badge/mcp/tradeglot/glot-mcp)](https://m8ven.ai/mcp/tradeglot/glot-mcp?s=readme)
 
 [Language spec](https://github.com/tradeglot/glot-spec) · [All repositories](https://github.com/tradeglot) · [tradeglot.com](https://tradeglot.com)
 
