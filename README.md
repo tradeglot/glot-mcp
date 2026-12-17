@@ -27,7 +27,8 @@ Lets AI assistants (Claude, Cursor, Copilot and other MCP clients) use the real 
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `compile_check`                  | Check Glot source and return diagnostics with `GLT-` codes                                                         |
 | `apply_edit`                     | Apply exact-text edits and return the checked result for the person to review; nothing is saved                    |
-| `convert_code`                   | Convert Pine Script v5/v6 to Glot, with a conversion report                                                        |
+| `convert_code`                   | Convert Pine Script v4/v5/v6 to Glot, with a conversion report                                                     |
+| `run_tests`                      | Run the `test` blocks of Glot source (all, or one by name)                                                         |
 | `start_backtest`, `get_backtest` | Backtest a strategy on CSV bars; costs must be stated; the report always holds in-sample and out-of-sample results |
 
 Details, planned tools and handles: [docs/tools.md](docs/tools.md). Machine-readable list: [schema/tools.json](schema/tools.json).
