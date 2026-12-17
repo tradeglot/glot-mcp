@@ -24,7 +24,7 @@ Long description (for directories that ask for one):
 
 ## TradeGlot MCP (hub)
 
-A second entry, [`registry/mcp-hub.server.json`](../registry/mcp-hub.server.json), lists the TradeGlot MCP hub.
+The hub has its own public repository, [tradeglot/mcp-hub](https://github.com/tradeglot/mcp-hub), which holds its registry entry and publish workflow.
 
 | Field             | Value                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------- |

@@ -12,12 +12,12 @@ Open side of the Glot MCP server: tool list, docs, client setup and the `glot-mc
 
 ## Module map
 
-| Path                | Responsibility                                                                                                                          | May depend on |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| `schema/tools.json` | Tools the server serves; update it from `tools/list` when the server changes                                                            | none          |
-| `docs/`             | Tools, handles, boundary, client setup, registry listings                                                                               | none          |
-| `server.json`       | Official MCP Registry entry for the hosted endpoint (`registry/` holds the hub entry); publish with the `publish-mcp-registry` workflow | none          |
-| `packages/launcher` | Locate `glot`, start `glot mcp`, `--check`                                                                                              | none          |
+| Path                | Responsibility                                                                                        | May depend on |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ------------- |
+| `schema/tools.json` | Tools the server serves; update it from `tools/list` when the server changes                          | none          |
+| `docs/`             | Tools, handles, boundary, client setup, registry listings                                             | none          |
+| `server.json`       | Official MCP Registry entry for the hosted endpoint; publish with the `publish-mcp-registry` workflow | none          |
+| `packages/launcher` | Locate `glot`, start `glot mcp`, `--check`                                                            | none          |
 
 ## Rules
 
