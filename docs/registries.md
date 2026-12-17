@@ -22,6 +22,19 @@ Long description (for directories that ask for one):
 > It has no trading tools: it cannot place, change or cancel orders or touch a broker account.
 > Glot is in development, and the server may change before 1.0. Trading involves risk of loss.
 
+## TradeGlot MCP (hub)
+
+A second entry, [`registry/mcp-hub.server.json`](../registry/mcp-hub.server.json), lists the TradeGlot MCP hub.
+
+| Field             | Value                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| Registry name     | `io.github.tradeglot/mcp-hub`                                                                       |
+| Endpoint          | `https://mcp.tradeglot.com/mcp` (Streamable HTTP, sign in with a TradeGlot account over OAuth)      |
+| Tools             | The Glot code tools as `glot_*`; read-only analytics appear only for partners the person has linked |
+| Short description | Glot code tools and the market analytics you link, with your TradeGlot account. Never trades.       |
+
+Listings of the hub never name a partner; partner tools are shown only to people who linked that partner.
+
 ## Listings
 
 | Directory                                                          | How                                                                               | Kept current by                                   |
