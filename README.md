@@ -32,7 +32,7 @@ Lets AI assistants (Claude, Cursor, Copilot and other MCP clients) use the real 
 
 Details, planned tools and handles: [docs/tools.md](docs/tools.md). Machine-readable list: [schema/tools.json](schema/tools.json).
 
-**The boundary:** no tool can place, change, confirm or cancel an order, deploy a strategy or touch a broker account. AI never places a real-money order, and a language model is never in the real-time decision loop.
+**The boundary:** no tool can place, change, confirm or cancel an order, deploy a strategy or touch a broker account. AI never places a real-money order on its own authority, and a language model is never in the tick-level decision loop. Future account tools will act only within the level each user grants per account (read, draft, approve each order, signed mandate), checked by TradeGlot outside the model, and never move funds.
 
 ## Connect a client
 

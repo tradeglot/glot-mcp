@@ -39,7 +39,7 @@ Long backtests and parameter searches will use the MCP Tasks extension (start, p
 
 ## The boundary
 
-- **No tool can place, change, confirm or cancel an order, deploy a strategy, or touch a broker account.** AI never places a real-money order, and a language model is never in the real-time decision loop.
+- **No tool can place, change, confirm or cancel an order, deploy a strategy, or touch a broker account.** AI never places a real-money order on its own authority, and a language model is never in the tick-level decision loop. Future account tools will act only within the level each user grants per account (read, draft, approve each order, signed mandate), checked by TradeGlot outside the model, and never move funds.
 - Edits are proposals: `apply_edit` returns text; the person decides whether to save it.
 - The server never asks the client's model to generate content (no Sampling), and uses no Roots or Logging.
 - The hosted server is in beta without sign-in and serves code tools only (`compile_check`, `convert_code`, `run_tests`). Later it will check a short-lived token with scopes `code.read`, `code.write`, `backtest.run`, `docs.read` on every request; no scope can trade.
