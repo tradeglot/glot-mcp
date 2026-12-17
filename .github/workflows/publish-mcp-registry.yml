@@ -1,5 +1,6 @@
-# Publishes server.json (hosted Glot MCP) and registry/*.server.json (TradeGlot MCP hub) to the
-# official MCP Registry (registry.modelcontextprotocol.io). Versions already published are skipped.
+# Publishes server.json (hosted Glot MCP) to the official MCP Registry
+# (registry.modelcontextprotocol.io). Versions already published are skipped.
+# The TradeGlot MCP hub entry lives in tradeglot/mcp-hub.
 # Runs only by hand (Actions > publish-mcp-registry > Run workflow), after the owner
 # has approved the listing text. GitHub OIDC proves the io.github.tradeglot namespace,
 # so no token or secret is stored.
@@ -36,8 +37,8 @@ jobs:
           tar xzf "$archive" mcp-publisher
           rm -f "$archive" "$archive.sigstore.json"
       - name: Validate
-        run: for f in server.json registry/*.server.json; do ./mcp-publisher validate "$f"; done
+        run: ./mcp-publisher validate
       - name: Authenticate to the MCP Registry
         run: ./mcp-publisher login github-oidc
       - name: Publish
-        run: for f in server.json registry/*.server.json; do ./mcp-publisher publish --skip-existing "$f"; done
+        run: ./mcp-publisher publish --skip-existing

@@ -24,7 +24,7 @@ Long description (for directories that ask for one):
 
 ## TradeGlot MCP (hub)
 
-A second entry, [`registry/mcp-hub.server.json`](../registry/mcp-hub.server.json), lists the TradeGlot MCP hub.
+The hub has its own public repository, [tradeglot/mcp-hub](https://github.com/tradeglot/mcp-hub), which holds its registry entry and publish workflow.
 
 | Field             | Value                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------- |
@@ -37,12 +37,14 @@ Listings of the hub never name a partner; partner tools are shown only to people
 
 ## Listings
 
-| Directory                                                          | How                                                                               | Kept current by                                   |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io/) | [`server.json`](../server.json), published by the `publish-mcp-registry` workflow | Bump `version` in `server.json`, run the workflow |
-| [Smithery](https://smithery.ai/new)                                | "External URL" with the endpoint above; discovery works without credentials       | Smithery rescans the endpoint                     |
-| [mcp.so](https://mcp.so/submit)                                    | Type "Remote Server", repository URL and the endpoint (free submission)           | Edit the listing on mcp.so                        |
-| [M8ven](https://m8ven.ai/mcp/tradeglot/glot-mcp)                   | Verified listing of this repository                                               | M8ven GitHub App                                  |
+| Directory                                                               | How                                                                                               | Kept current by                                   |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/)      | [`server.json`](../server.json), published by the `publish-mcp-registry` workflow                 | Bump `version` in `server.json`, run the workflow |
+| ~~[Smithery](https://smithery.ai/new)~~ (no longer accepts new servers) | "External URL" with the endpoint above; discovery works without credentials                       | Smithery rescans the endpoint                     |
+| ~~[mcp.so](https://mcp.so/submit)~~ (paid only in practice)             | Type "Remote Server", repository URL and the endpoint (free submission)                           | Edit the listing on mcp.so                        |
+| [LobeHub](https://lobehub.com/mcp/tradeglot-glot-mcp)                   | Market CLI (`npx @lobehub/market-cli`): sign in, link GitHub (read-only), publish this repository | Edit on LobeHub                                   |
+| [mcpservers.org](https://mcpservers.org/submit)                         | Free form, no sign-in; remote URL and registry name                                               | Edit by email to the site                         |
+| [M8ven](https://m8ven.ai/mcp/tradeglot/glot-mcp)                        | Verified listing of this repository                                                               | M8ven GitHub App                                  |
 
 Directories that read the official registry (for example PulseMCP and the GitHub MCP registry) pick the
 server up from there. Glama indexes public repositories by itself.
