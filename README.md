@@ -56,6 +56,7 @@ Other clients and the launcher: [docs/clients.md](docs/clients.md).
 | Path                                     | Content                                                                                                                   |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | [`docs/`](docs/)                         | Tools, handles, the trading boundary, client setup                                                                        |
+| [`server.json`](server.json)             | Listing for the official MCP Registry; where else it is listed: [docs/registries.md](docs/registries.md)                  |
 | [`schema/tools.json`](schema/tools.json) | The tools the local server serves (names, descriptions, input schemas)                                                    |
 | [`packages/launcher`](packages/launcher) | `@tradeglot/glot-mcp`: finds `glot` and starts the server; `--check` lists tools and refuses a server with a trading tool |
 

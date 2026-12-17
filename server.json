@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tradeglot/glot-mcp",
+  "title": "Glot MCP",
+  "description": "Check Glot trading code, convert Pine Script to Glot, run Glot tests. Code tools only, never trades.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/tradeglot/glot-mcp",
+  "repository": {
+    "url": "https://github.com/tradeglot/glot-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://tradeglot.com/assets/icon-1024.png",
+      "mimeType": "image/png",
+      "sizes": ["1024x1024"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://studio-preview.tradeglot.com/api/mcp"
+    }
+  ]
+}
