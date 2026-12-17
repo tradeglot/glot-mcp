@@ -10,7 +10,8 @@ The Glot MCP server follows the stateless MCP revision 2026-07-28: no handshake 
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `compile_check`  | Glot source                                                                                                                                 | A `src:sha256:...` handle and diagnostics with `GLT-` codes                                     |
 | `apply_edit`     | Glot source and exact-text edits (`old` occurs once, `new` replaces it)                                                                     | The new source, checked, for the user to review. Nothing is saved                               |
-| `convert_code`   | Pine Script v5/v6 source, `from = "pine"`                                                                                                   | Glot source and the conversion report (what converted exactly, approximately or not at all)     |
+| `convert_code`   | Pine Script v4/v5/v6 source, `from = "pine"`                                                                                                | Glot source and the conversion report (what converted exactly, approximately or not at all)     |
+| `run_tests`      | Glot source, optionally `name` of one test                                                                                                  | Pass, fail or error per `test` block, with failure lines                                        |
 | `start_backtest` | Glot strategy source, bars as CSV, a profile (capital, costs: `spread`, `slippage`, `commissionPct`, or `costs = "none"` stated explicitly) | A `bt_...` handle and a glot-report 1.0 document (in-sample and out-of-sample results together) |
 | `get_backtest`   | A `bt_...` handle                                                                                                                           | The report again; a miss means this instance has not run it, so call `start_backtest` again     |
 
@@ -21,7 +22,6 @@ Errors come back as tool results with `isError: true`, so the model can read and
 | Tool                | Purpose                                                                     |
 | ------------------- | --------------------------------------------------------------------------- |
 | `explain_error`     | Explanation and a suggested fix for a `GLT-` code at a location             |
-| `run_tests`         | Run the `test` blocks of a source or package                                |
 | `search_docs`       | Passages from the language spec and standard library                        |
 | `explain_trade`     | Why a strategy entered or left a trade, from a recorded run the user shared |
 | `portability_score` | The portability score of a package and the items to fix                     |

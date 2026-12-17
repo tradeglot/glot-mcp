@@ -48,7 +48,7 @@
     },
     {
       "name": "convert_code",
-      "description": "Convert Pine v5/v6 to Glot; returns the Glot source and the conversion report.",
+      "description": "Convert Pine v4/v5/v6 to Glot; returns the Glot source and the conversion report.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -61,6 +61,24 @@
           }
         },
         "required": ["source", "from"]
+      }
+    },
+    {
+      "name": "run_tests",
+      "description": "Run the `test \"name\"` blocks of Glot source (all, or one by name); returns pass, fail or error per test with failure lines.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Glot source text"
+          },
+          "name": {
+            "type": "string",
+            "description": "run only this test"
+          }
+        },
+        "required": ["source"]
       }
     },
     {
