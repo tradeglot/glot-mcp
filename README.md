@@ -31,6 +31,8 @@ Lets AI assistants (Claude, Cursor, Copilot and other MCP clients) use the real 
 | `run_tests`                      | Run the `test` blocks of Glot source (all, or one by name)                                                         |
 | `start_backtest`, `get_backtest` | Backtest a strategy on CSV bars; costs must be stated; the report always holds in-sample and out-of-sample results |
 
+Prompts: `convert-pine-to-glot`, `fix-glot-errors`, `write-glot-test`. Read-only guides: `glot://guide/write-code`, `glot://guide/fix-errors`, `glot://guide/convert-pine`.
+
 Details, planned tools and handles: [docs/tools.md](docs/tools.md). Machine-readable list: [schema/tools.json](schema/tools.json).
 
 **The boundary:** no tool can place, change, confirm or cancel an order, deploy a strategy or touch a broker account. AI never places a real-money order on its own authority, and a language model is never in the tick-level decision loop. Future account tools will act only within the level each user grants per account (read, draft, approve each order, signed mandate), checked by TradeGlot outside the model, and never move funds.
@@ -59,6 +61,7 @@ Other clients and the launcher: [docs/clients.md](docs/clients.md).
 | [`server.json`](server.json)             | Listing for the official MCP Registry; where else it is listed: [docs/registries.md](docs/registries.md)                  |
 | [`schema/tools.json`](schema/tools.json) | The tools the local server serves (names, descriptions, input schemas)                                                    |
 | [`packages/launcher`](packages/launcher) | `@tradeglot/glot-mcp`: finds `glot` and starts the server; `--check` lists tools and refuses a server with a trading tool |
+| [`PRIVACY.md`](PRIVACY.md)               | What the hosted endpoint and the local server do with your data                                                           |
 
 The server itself is part of the Glot tools; this repository holds the open interface, documentation and launcher.
 
