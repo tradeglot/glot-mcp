@@ -25,7 +25,7 @@ Lets AI assistants (Claude, Cursor, Copilot and other MCP clients) use the real 
 
 | Tool                             | Does                                                                                                               |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `compile_check`                  | Check Glot source and return diagnostics with `GLT-` codes                                                         |
+| `compile_check`                  | Check Glot source; return diagnostics with `GLT-` codes, severity and fix, and the portability score               |
 | `apply_edit`                     | Apply exact-text edits and return the checked result for the person to review; nothing is saved                    |
 | `convert_code`                   | Convert Pine Script v4/v5/v6 to Glot, with a conversion report                                                     |
 | `run_tests`                      | Run the `test` blocks of Glot source (all, or one by name)                                                         |
