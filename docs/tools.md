@@ -8,7 +8,7 @@ The Glot MCP server follows the stateless MCP revision 2026-07-28: no handshake 
 
 | Tool             | Input                                                                                                                                       | Output                                                                                          |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `compile_check`  | Glot source                                                                                                                                 | A `src:sha256:...` handle and diagnostics with `GLT-` codes                                     |
+| `compile_check`  | Glot source                                                                                                                                 | A `src:sha256:...` handle, diagnostics with `GLT-` codes, and the portability score (below)     |
 | `apply_edit`     | Glot source and exact-text edits (`old` occurs once, `new` replaces it)                                                                     | The new source, checked, for the user to review. Nothing is saved                               |
 | `convert_code`   | Pine Script v4/v5/v6 source, `from = "pine"`                                                                                                | Glot source and the conversion report (what converted exactly, approximately or not at all)     |
 | `run_tests`      | Glot source, optionally `name` of one test                                                                                                  | Pass, fail or error per `test` block, with failure lines                                        |
@@ -16,6 +16,44 @@ The Glot MCP server follows the stateless MCP revision 2026-07-28: no handshake 
 | `get_backtest`   | A `bt_...` handle                                                                                                                           | The report again; a miss means this instance has not run it, so call `start_backtest` again     |
 
 Errors come back as tool results with `isError: true`, so the model can read and fix them.
+
+### `compile_check` result
+
+```json
+{
+  "handle": "src:sha256:...",
+  "ok": true,
+  "diagnostics": [
+    {
+      "line": 3,
+      "column": 1,
+      "code": "GLT-W1101",
+      "severity": "warning",
+      "message": "portability score 55/100; to raise it: ...",
+      "fix": "See the list of fixes in the portability score report"
+    }
+  ],
+  "portability": {
+    "score": 55,
+    "missing": [
+      {
+        "id": "risk_sizing",
+        "points": 30,
+        "fix": "size with risk_pct(...) or equity_pct(...) instead of lots(...)"
+      },
+      {
+        "id": "slippage_and_risk_block",
+        "points": 15,
+        "fix": "add a risk block and max_slippage (in the block or on every order)"
+      }
+    ]
+  }
+}
+```
+
+- Each diagnostic has `line`, `column`, `code`, `severity` (`error` or `warning`), `message` and `fix` (the suggested fix for the code).
+- `ok` is `false` only when at least one diagnostic is an error; warnings alone keep `ok` true.
+- `portability` is the portability score of a `strategy` or `expert` (spec §19): `score` from 0 to 100 and `missing`, the criteria not met, each with its `id`, the `points` it would add and a `fix`. Criteria ids: `risk_sizing`, `data_driven_sl_tp`, `canonical_symbols`, `explicit_time_zones`, `slippage_and_risk_block`, `no_compat`. It is `null` for other program kinds. A score below 80 also appears as warning `GLT-W1101`.
 
 ## Planned
 

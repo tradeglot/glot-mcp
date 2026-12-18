@@ -4,7 +4,7 @@
   "tools": [
     {
       "name": "compile_check",
-      "description": "Check Glot source; returns its src: handle and diagnostics with GLT- codes.",
+      "description": "Check Glot source; returns its src: handle, diagnostics with GLT- codes and, for a strategy or expert, the portability score (spec §19) with what to fix.",
       "inputSchema": {
         "type": "object",
         "properties": {
