@@ -10,6 +10,8 @@
 [![Part of TradeGlot](https://img.shields.io/badge/part%20of-TradeGlot-0b1f3a)](https://github.com/tradeglot)
 [![M8ven Score](https://m8ven.ai/badge/mcp/tradeglot/glot-mcp)](https://m8ven.ai/mcp/tradeglot/glot-mcp?s=readme)
 
+[![Glot MCP server](https://mcprush.com/badge/tradeglot-glot-mcp/card.svg)](https://mcprush.com/to/tradeglot-glot-mcp?ref=badge)
+
 [Language spec](https://github.com/tradeglot/glot-spec) · [All repositories](https://github.com/tradeglot) · [tradeglot.com](https://tradeglot.com)
 
 </div>
