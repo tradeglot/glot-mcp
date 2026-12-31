@@ -45,6 +45,7 @@ Listings of the hub never name a partner; partner tools are shown only to people
 | [LobeHub](https://lobehub.com/mcp/tradeglot-glot-mcp)                   | Market CLI (`npx @lobehub/market-cli`): sign in, link GitHub (read-only), publish this repository | Edit on LobeHub                                   |
 | [mcpservers.org](https://mcpservers.org/submit)                         | Free form, no sign-in; remote URL and registry name                                               | Edit by email to the site                         |
 | [M8ven](https://m8ven.ai/mcp/tradeglot/glot-mcp)                        | Verified listing of this repository                                                               | M8ven GitHub App                                  |
+| [mcprush](https://mcprush.com/to/tradeglot-glot-mcp)                    | Listing with a tool-list grade; the README shows its badge                                        | mcprush                                           |
 
 Directories that read the official registry (for example PulseMCP and the GitHub MCP registry) pick the
 server up from there. Glama indexes public repositories by itself.
